@@ -41,6 +41,7 @@ This installation is applicable for most minecraft bedrock hosting services wher
   - **Manage Webhooks** - Required for handling webhook to the specified channel for sending messages from players.
   - **Send Messages** - Required for the bot to send a message to the specified channel.
   - **Embed Links** - Required for the bot to be able to send embeded messages.
+  - **Manage Roles** - Requied for the bot to handle roles regarding gamertag registration.
 
 ![guildInstall](./images/installation/guildInstall.png)
 
