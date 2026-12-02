@@ -1,7 +1,20 @@
-import { world } from "@minecraft/server"
+import { world, system } from "@minecraft/server"
 import { http, HttpRequest, HttpHeader, HttpRequestMethod } from "@minecraft/server-net"
 import { config } from "../../config.js"
 import { guilds } from "../Client.js";
+
+function deliver(format, name, message, replyUser = "") {
+  const parts = format.split("$message").map(part => part.replace(/\$user|\$replyUser/g, token => token === "$user" ? name : replyUser));
+  const payload = encodeURIComponent(JSON.stringify({ message, formatParts: parts }));
+  system.run(() => {
+    try {
+      world.getDimension("overworld").runCommand(`scriptevent rsp:discord_chat ${payload}`);
+    } catch (error) {
+      console.warn(`[DiscordCC] RSP relay failed: ${error}`);
+      world.sendMessage(parts.join(message));
+    }
+  });
+}
 
 export async function MessageListener(data) {
   if(data.channel_id !== config.main.relayChannel || data.author.bot || !config.alerts.discordChat) return;
@@ -32,9 +45,9 @@ export async function MessageListener(data) {
     const res = await http.request(request);
     if(res.status === 200) {
       const replyData =  JSON.parse(res.body)
-      world.sendMessage(config.discordReplyToMessageFormat.replaceAll("$user", name).replaceAll("$replyUser", replyData.author.global_name || replyData.author.username).replaceAll("$message", data.content))
+      deliver(config.discordReplyToMessageFormat, name, data.content, replyData.author.global_name || replyData.author.username)
     }
   } else {
-    world.sendMessage(config.discordMessageFormat.replaceAll("$user", name).replaceAll("$message", data.content))
+    deliver(config.discordMessageFormat, name, data.content)
   }
 }
