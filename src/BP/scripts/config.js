@@ -13,9 +13,9 @@ export const config = {
     Moderator roles are used to identify users with elevated permissions, allowing them to access moderator-specific commands and features within the system.
   */
   main: {
-    botToken: "ODIxNjExMDM2NTIzMjMzMzEw.GPMydo.o4cE7MHj-bQ3KHuPQ04Mheh25qfvi9jv4ZxKoQ", // The discord bot token.
-    relayChannel: "1378324946966806612", // The channel ID that the bot will relay messages from the server to discord and vice versa.
-    moderatorRoles: ["419842573864271873"], // A role ID that is used to identify moderators allowing them to use slash commands for moderators.
+    botToken: "", // The discord bot token.
+    relayChannel: "", // The channel ID that the bot will relay messages from the server to discord and vice versa.
+    moderatorRoles: [""], // A role ID that is used to identify moderators allowing them to use slash commands for moderators.
   },
 
   // Synchronization Configuration - You can tweak these setting from your own preference.
@@ -56,8 +56,8 @@ export const config = {
   */
   commandsNamespace: `discordcc`, // A unique minecraft custom slash command identifier
   debug: true, // Logs all information about the discord client.
-  serverName: "RSP", // Provde a name for your minecraft bedrock server
-  serverAddress: "redstoners.pub", // Provide a server address to your minecraft bedrock server for users to view
+  serverName: "", // Provde a name for your minecraft bedrock server
+  serverAddress: "", // Provide a server address to your minecraft bedrock server for users to view
   serverPort: "", // Provide a server port to your minecraft bedrock server for users to view
   discordInviteLink: "",
   discordMessageFormat: "§7[ §9Discord§7] $user§7:§r $message",
@@ -74,7 +74,5 @@ export const config = {
     deathNotification: true, // Send a death notification to the specified discord channel.
     joinNotification: true, // Send a join notification to the specified discord channel.
     leftNotification: true, // Send a left notification to the specified discord channel.
-    shutdownNotification: true, // send a server stopped or shutdown notification to the specified discord channel.
-    startedNotification: true // send a server started notification to the specified discord channel.
   }
 }
